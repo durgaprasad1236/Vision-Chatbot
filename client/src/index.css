@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Styles ──────────────────────────────── */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #020617;
+    color: #f1f5f9;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ── Custom Scrollbar ─────────────────────────── */
+
+@layer components {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.2);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(148, 163, 184, 0.4);
+  }
+
+  /* ── Glassmorphism ────────────────────────────── */
+
+  .glass {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .glass-light {
+    background: rgba(30, 41, 59, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  /* ── Markdown Content ─────────────────────────── */
+
+  .markdown-content h1,
+  .markdown-content h2,
+  .markdown-content h3,
+  .markdown-content h4 {
+    font-weight: 600;
+    margin-top: 1.25em;
+    margin-bottom: 0.5em;
+    color: #f1f5f9;
+  }
+
+  .markdown-content h1 { font-size: 1.5rem; }
+  .markdown-content h2 { font-size: 1.25rem; }
+  .markdown-content h3 { font-size: 1.1rem; }
+
+  .markdown-content p {
+    margin-bottom: 0.75em;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+
+  .markdown-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .markdown-content ul,
+  .markdown-content ol {
+    margin-bottom: 0.75em;
+    padding-left: 1.5em;
+    color: #cbd5e1;
+  }
+
+  .markdown-content li {
+    margin-bottom: 0.25em;
+    line-height: 1.6;
+  }
+
+  .markdown-content code:not(pre code) {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.875em;
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  }
+
+  .markdown-content pre {
+    margin: 0.75em 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .markdown-content blockquote {
+    border-left: 3px solid #6366f1;
+    padding-left: 1em;
+    margin: 0.75em 0;
+    color: #94a3b8;
+  }
+
+  .markdown-content a {
+    color: #818cf8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .markdown-content a:hover {
+    color: #a5b4fc;
+  }
+
+  .markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75em 0;
+  }
+
+  .markdown-content th,
+  .markdown-content td {
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    padding: 0.5em 0.75em;
+    text-align: left;
+  }
+
+  .markdown-content th {
+    background: rgba(30, 41, 59, 0.8);
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  .markdown-content hr {
+    border: none;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    margin: 1em 0;
+  }
+
+  .markdown-content strong {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+
+  .markdown-content em {
+    color: #cbd5e1;
+  }
+}
+
+/* ── Utility Animations ───────────────────────── */
+
+@layer utilities {
+  .transition-base {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-slow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
